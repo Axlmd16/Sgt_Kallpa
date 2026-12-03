@@ -1,0 +1,342 @@
+<mxfile host="65bd71144e">
+    <diagram id="dfd-contexto-kallpa" name="DFD de Contexto">
+        <mxGraphModel dx="1370" dy="830" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="860" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="c_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#1A237E;" value="DFD de Contexto — Sistema Web Kallpa UNL (Sgt_Kallpa)&#xa;APE 03 · Fase 1 · Software Security UNL" vertex="1">
+                    <mxGeometry height="50" width="720" x="340" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_tb1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;strokeWidth=2.5;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontColor=#b85450;fontSize=13;" value="TB1: Internet / Usuarios Externos (Zona no confiable)" vertex="1">
+                    <mxGeometry height="540" width="320" x="40" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_tb_int" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;strokeWidth=2.5;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontColor=#b85450;fontSize=13;" value="TB2 / TB3: Red Interna Docker — Sistema Kallpa UNL" vertex="1">
+                    <mxGeometry height="540" width="400" x="490" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_tb4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;strokeWidth=2.5;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontColor=#b85450;fontSize=13;" value="TB4: Servicios Externos / Terceros" vertex="1">
+                    <mxGeometry height="540" width="340" x="1020" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_e1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;fontSize=12;" value="E1: Usuario Público /&#xa;Solicitante&#xa;(Inscripción club/escuela,&#xa;consulta DNI, login)" vertex="1">
+                    <mxGeometry height="120" width="240" x="80" y="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_e2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;fontSize=12;" value="E2: Personal Autenticado&#xa;(Administrator, Coach, Intern)&#xa;Gestión usuarios, deportistas,&#xa;asistencia, evaluaciones, reportes" vertex="1">
+                    <mxGeometry height="130" width="240" x="80" y="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_e3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;fontSize=12;" value="E3: Microservicio de Personas&#xa;(Spring Boot :8096 + MariaDB :3306)&#xa;joseguaman1/users-docker:v1" vertex="1">
+                    <mxGeometry height="120" width="260" x="1060" y="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_e4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;fontSize=12;" value="E4: Servidor de Correo SMTP&#xa;(STARTTLS / SSL)&#xa;Notificación de credenciales&#xa;y recuperación de contraseña" vertex="1">
+                    <mxGeometry height="130" width="260" x="1060" y="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_p0" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2.5;fontStyle=1;fontSize=13;" value="P0: Sistema Web Kallpa UNL&#xa;&#xa;Frontend SPA (React 19 / Nginx :5173)&#xa;+ API REST (FastAPI :8001/api/v1)&#xa;+ Persistencia (PostgreSQL 16 :5432)" vertex="1">
+                    <mxGeometry height="230" width="300" x="540" y="255" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_f1" edge="1" parent="1" source="c_e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.8;fontSize=11;labelBackgroundColor=#ffffff;" target="c_p0" value="F1: Formularios inscripción, DNI,&#xa;login, solicitud reset (HTTP)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="425" y="205"/>
+                            <mxPoint x="425" y="315"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_f2" edge="1" parent="1" source="c_p0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.8;fontSize=11;labelBackgroundColor=#ffffff;" target="c_e1" value="F2: Confirmación registro, datos&#xa;representante, vistas públicas">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="455" y="345"/>
+                            <mxPoint x="455" y="260"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_f3" edge="1" parent="1" source="c_e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.8;fontSize=11;labelBackgroundColor=#ffffff;" target="c_p0" value="F3: Credenciales, JWT Bearer,&#xa;CRUD usuarios/atletas/pruebas/filtros">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="425" y="490"/>
+                            <mxPoint x="425" y="400"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_f4" edge="1" parent="1" source="c_p0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.8;fontSize=11;labelBackgroundColor=#ffffff;" target="c_e2" value="F4: Tokens JWT, paneles por rol,&#xa;estadísticas, reportes PDF/XLSX/CSV">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="455" y="435"/>
+                            <mxPoint x="455" y="545"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_f5" edge="1" parent="1" source="c_p0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.8;fontSize=11;labelBackgroundColor=#ffffff;" target="c_e3" value="F5: Login servicio + CRUD personas&#xa;(HTTP REST :8096)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="945" y="315"/>
+                            <mxPoint x="945" y="205"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_f6" edge="1" parent="1" source="c_e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.8;fontSize=11;labelBackgroundColor=#ffffff;" target="c_p0" value="F6: Token Bearer servicio +&#xa;datos de identidad de personas">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="975" y="260"/>
+                            <mxPoint x="975" y="345"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_f7" edge="1" parent="1" source="c_p0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.8;fontSize=11;labelBackgroundColor=#ffffff;" target="c_e4" value="F7: Correos con clave temporal&#xa;y enlace/token de recuperación">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="945" y="405"/>
+                            <mxPoint x="945" y="490"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_f8" edge="1" parent="1" source="c_e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.8;fontSize=11;labelBackgroundColor=#ffffff;" target="c_p0" value="F8: Estado de entrega / error SMTP">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="975" y="545"/>
+                            <mxPoint x="975" y="440"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c_leg_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;" value="Leyenda de Simbología DFD" vertex="1">
+                    <mxGeometry height="120" width="1320" x="40" y="680" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_leg1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;fontSize=11;" value="Entidad Externa (E)" vertex="1">
+                    <mxGeometry height="45" width="180" x="70" y="725" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_leg2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;fontSize=11;" value="Proceso (P)" vertex="1">
+                    <mxGeometry height="55" width="160" x="300" y="720" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_leg3" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;fontSize=11;" value="Almacén de Datos (D)" vertex="1">
+                    <mxGeometry height="45" width="180" x="510" y="725" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_leg4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;strokeWidth=2.5;dashed=1;dashPattern=8 6;fontStyle=1;fontColor=#b85450;fontSize=11;" value="Límite de Confianza (TB)" vertex="1">
+                    <mxGeometry height="45" width="210" x="740" y="725" as="geometry"/>
+                </mxCell>
+                <mxCell id="c_leg5" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontStyle=1;" value="Flujo de Datos (F): Flecha etiquetada con dato y protocolo" vertex="1">
+                    <mxGeometry height="45" width="330" x="1000" y="725" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="dfd-nivel0-kallpa" name="DFD Nivel 0">
+        <mxGraphModel dx="2055" dy="1245" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1260" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="n_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#1A237E;" value="DFD Nivel 0 — Arquitectura Real de Kallpa UNL (Sgt_Kallpa)&#xa;Entidades Externas, Procesos, Almacenes de Datos, Flujos Etiquetados y Límites de Confianza" vertex="1">
+                    <mxGeometry height="50" width="1040" x="440" y="15" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_tb1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;strokeWidth=2.5;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontColor=#b85450;fontSize=13;" value="TB1: Internet / Actores Externos (No confiable)" vertex="1">
+                    <mxGeometry height="960" width="260" x="30" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_tb_client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#d79b00;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontColor=#b46504;fontSize=13;" value="Zona Cliente: Navegador + Frontend Nginx (:5173 → :80)" vertex="1">
+                    <mxGeometry height="960" width="280" x="340" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_tb2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;strokeWidth=2.5;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontColor=#b85450;fontSize=13;" value="TB2: Servidor de Aplicación — API Backend FastAPI (:8001/api/v1)" vertex="1">
+                    <mxGeometry height="960" width="520" x="700" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_tb3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;strokeWidth=2.5;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontColor=#b85450;fontSize=13;" value="TB3: Almacenamiento Interno (Red Docker)" vertex="1">
+                    <mxGeometry height="600" width="280" x="1290" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_tb4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;strokeWidth=2.5;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontColor=#b85450;fontSize=13;" value="TB4: Servicios Externos / Terceros" vertex="1">
+                    <mxGeometry height="330" width="590" x="1290" y="720" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_e1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;fontSize=12;" value="E1: Usuario Público /&#xa;Solicitante&#xa;(Registro club/escuela,&#xa;consulta DNI, login,&#xa;recuperación)" vertex="1">
+                    <mxGeometry height="130" width="210" x="55" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_e2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;fontSize=12;" value="E2: Personal Autenticado&#xa;• Administrator&#xa;• Coach&#xa;• Intern&#xa;(Gestión, seguimiento,&#xa;estadísticas y reportes)" vertex="1">
+                    <mxGeometry height="150" width="210" x="55" y="600" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_e3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;fontSize=12;" value="E3: Microservicio de Personas&#xa;Spring Boot (:8096)&#xa;joseguaman1/users-docker:v1" vertex="1">
+                    <mxGeometry height="110" width="230" x="1320" y="885" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_e4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;fontSize=12;" value="E4: Servidor de Correo SMTP&#xa;(STARTTLS / SSL)&#xa;Envío clave temporal y&#xa;token recuperación" vertex="1">
+                    <mxGeometry height="100" width="230" x="1320" y="755" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_p1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;fontSize=12;" value="P1: Frontend SPA&#xa;React 19 / Vite / Nginx&#xa;(AppRouter, ProtectedRoute,&#xa;RoleRoute, Axios http.js)" vertex="1">
+                    <mxGeometry height="145" width="220" x="370" y="380" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_d1" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;fontSize=11;" value="D1: localStorage Navegador&#xa;access_token, refresh_token,&#xa;rol y datos de usuario" vertex="1">
+                    <mxGeometry height="80" width="220" x="370" y="650" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_p2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;fontSize=11;" value="P2: Autenticación y Cuentas&#xa;account_router.py / security.py&#xa;(Login, bcrypt, JWT, refresh, reset)" vertex="1">
+                    <mxGeometry height="105" width="225" x="740" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_p3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;fontSize=11;" value="P3: Usuarios y Pasantes&#xa;user_router.py&#xa;(CRUD Admin, gestión/promoción&#xa;de pasantes Admin/Coach)" vertex="1">
+                    <mxGeometry height="105" width="225" x="740" y="295" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_p4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;fontSize=11;" value="P4: Deportistas y Representantes&#xa;athlete_router.py / representative_router.py&#xa;(Inscripción pública, DNI, CRUD)" vertex="1">
+                    <mxGeometry height="105" width="225" x="740" y="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_p5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;fontSize=11;" value="P5: Seguimiento Deportivo&#xa;attendance, evaluation, sprint/endurance/&#xa;yoyo/technical tests, statistics" vertex="1">
+                    <mxGeometry height="105" width="225" x="740" y="605" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_p6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;fontSize=11;" value="P6: Módulo de Reportes&#xa;report_router.py / report_service.py&#xa;(PDF WeasyPrint, XLSX/CSV Pandas&#xa;— solo Admin/Coach)" vertex="1">
+                    <mxGeometry height="105" width="225" x="740" y="760" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_p7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;fontSize=11;" value="P7: Cliente MS Personas&#xa;person_client.py / person_auth.py&#xa;(Auth servicio + REST personas)" vertex="1">
+                    <mxGeometry height="105" width="215" x="985" y="885" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_d4" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;fontSize=11;" value="D4: Caché Memoria Token MS&#xa;PersonAuthService._token" vertex="1">
+                    <mxGeometry height="65" width="195" x="1000" y="720" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_d2" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;fontSize=11;" value="D2: PostgreSQL 16 (futbol_db)&#xa;Puerto :5432&#xa;accounts, users, athletes,&#xa;representatives, attendances,&#xa;evaluations, tests, statistics" vertex="1">
+                    <mxGeometry height="130" width="230" x="1315" y="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_d5" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;fontSize=11;" value="D5: Variables .env y Secretos&#xa;JWT_SECRET, DB_*, SMTP_*,&#xa;PERSON_MS_*, DEFAULT_ADMIN_*" vertex="1">
+                    <mxGeometry height="90" width="230" x="1315" y="355" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_d3" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;fontSize=11;" value="D3: Plantillas HTML y Buffers&#xa;app/templates (Jinja2) +&#xa;BytesIO (PDF / XLSX / CSV)" vertex="1">
+                    <mxGeometry height="90" width="230" x="1315" y="515" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_d6" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;fontSize=11;" value="D6: MariaDB 11 (sportDB)&#xa;Puerto :3306&#xa;Datos maestros de personas&#xa;(BD del MS Spring Boot)" vertex="1">
+                    <mxGeometry height="110" width="220" x="1635" y="885" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_f1" edge="1" parent="1" source="n_e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.6;fontSize=10;labelBackgroundColor=#ffffff;" target="n_p1" value="F1: Inscripción, DNI,&#xa;login, reset (HTTP)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_f2" edge="1" parent="1" source="n_e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.6;fontSize=10;labelBackgroundColor=#ffffff;" target="n_p1" value="F2: Credenciales, CRUD,&#xa;filtros reportes (HTTP)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_f3" edge="1" parent="1" source="n_p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.6;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_d1" value="F3: Lectura/escritura&#xa;JWT y rol">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_f4" edge="1" parent="1" source="n_p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1b5e20;strokeWidth=1.6;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_p2" value="F4/F5: Credenciales, refresh, reset&#xa;↔ Tokens JWT (REST JSON)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="650" y="405"/>
+                            <mxPoint x="650" y="192"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n_f6" edge="1" parent="1" source="n_p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1b5e20;strokeWidth=1.6;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_p3" value="F6: JWT + CRUD usuarios/pasantes">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="660" y="425"/>
+                            <mxPoint x="660" y="347"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n_f7" edge="1" parent="1" source="n_p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1b5e20;strokeWidth=1.6;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_p4" value="F7: Inscripción pública, DNI,&#xa;JWT + CRUD deportistas">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_f8" edge="1" parent="1" source="n_p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1b5e20;strokeWidth=1.6;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_p5" value="F8: JWT + asistencia, evaluaciones,&#xa;pruebas y estadísticas">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="660" y="485"/>
+                            <mxPoint x="660" y="657"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n_f9" edge="1" parent="1" source="n_p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1b5e20;strokeWidth=1.6;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_p6" value="F9/F10: JWT + filtros ↔&#xa;Binario PDF / XLSX / CSV">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="645" y="505"/>
+                            <mxPoint x="645" y="812"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n_f12a" edge="1" parent="1" source="n_p2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0d47a1;strokeWidth=1.5;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_d2" value="F12: SQL cuentas/bcrypt">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_f12b" edge="1" parent="1" source="n_p3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0d47a1;strokeWidth=1.5;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_d2" value="F12: SQL usuarios/roles">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1150" y="330"/>
+                            <mxPoint x="1150" y="215"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n_f12c" edge="1" parent="1" source="n_p4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0d47a1;strokeWidth=1.5;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_d2" value="F12: SQL atletas/repres.">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1170" y="485"/>
+                            <mxPoint x="1170" y="240"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n_f12d" edge="1" parent="1" source="n_p5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0d47a1;strokeWidth=1.5;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_d2" value="F12: SQL asistencia/pruebas">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1190" y="640"/>
+                            <mxPoint x="1190" y="265"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n_f13a" edge="1" parent="1" source="n_d5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6a1b9a;strokeWidth=1.4;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;" target="n_p2" value="F13: JWT_SECRET, SMTP_*">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1110" y="380"/>
+                            <mxPoint x="1110" y="220"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n_f13b" edge="1" parent="1" source="n_d5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6a1b9a;strokeWidth=1.4;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;" target="n_p7" value="F13: PERSON_MS_*">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1250" y="425"/>
+                            <mxPoint x="1250" y="905"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n_f14" edge="1" parent="1" source="n_p6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0d47a1;strokeWidth=1.5;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_d3" value="F14: Templates Jinja2 +&#xa;BytesIO PDF/XLSX/CSV">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1235" y="795"/>
+                            <mxPoint x="1235" y="560"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n_f15a" edge="1" parent="1" source="n_p3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#ffffff;" target="n_p7" value="F15: Datos persona">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1030" y="370"/>
+                            <mxPoint x="1030" y="885"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n_f15b" edge="1" parent="1" source="n_p4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#ffffff;" target="n_p7" value="F15: Datos persona">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="990" y="535"/>
+                            <mxPoint x="990" y="910"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n_f16" edge="1" parent="1" source="n_p7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_d4" value="F16: Token Bearer">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_f11" edge="1" parent="1" source="n_p2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#b85450;strokeWidth=1.8;fontSize=10;labelBackgroundColor=#ffffff;" target="n_e4" value="F11: Clave temporal /&#xa;enlace reset (SMTP TLS)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1268" y="160"/>
+                            <mxPoint x="1268" y="805"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n_f17" edge="1" parent="1" source="n_p7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#b85450;strokeWidth=1.8;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_e3" value="F17: /api/person/login +&#xa;REST CRUD + Bearer (:8096)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_f18" edge="1" parent="1" source="n_e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.6;startArrow=classic;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" target="n_d6" value="F18: JDBC :3306">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_leg_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;" value="Leyenda de Simbología DFD (Nivel 0)" vertex="1">
+                    <mxGeometry height="125" width="1850" x="30" y="1090" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_leg1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;fontSize=11;" value="Entidad Externa (E1..E4)" vertex="1">
+                    <mxGeometry height="48" width="210" x="60" y="1135" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_leg2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;fontSize=11;" value="Proceso / Módulo (P1..P7)" vertex="1">
+                    <mxGeometry height="58" width="210" x="320" y="1130" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_leg3" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontStyle=1;fontSize=11;" value="Almacén de Datos (D1..D6)" vertex="1">
+                    <mxGeometry height="48" width="210" x="580" y="1135" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_leg4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;strokeWidth=2.5;dashed=1;dashPattern=8 6;fontStyle=1;fontColor=#b85450;fontSize=11;" value="Límite de Confianza (TB1..TB4)" vertex="1">
+                    <mxGeometry height="48" width="240" x="840" y="1135" as="geometry"/>
+                </mxCell>
+                <mxCell id="n_leg5" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontStyle=1;" value="Flujos (F1..F18): Verde = cruza TB2 (API REST) | Azul = cruza TB3 (BD/Archivos) | Rojo = cruza TB4 (Servicios externos) | Morado punteado = lectura .env" vertex="1">
+                    <mxGeometry height="58" width="730" x="1120" y="1130" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

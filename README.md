@@ -134,3 +134,5 @@ El portafolio de auditoría técnica y endurecimiento del proyecto está organiz
   - [Fase 2 — Control de acceso: análisis de JWT y pruebas IDOR](Auditoria-Seguridad/APE-02/Fase-02/README.md)
   - [Fase 3 — Ataques de inyección: explotación controlada y mitigación de SQLi y XSS](Auditoria-Seguridad/APE-02/Fase-03/README.md)
   - [Fase 4 — Análisis estático (SAST) y endurecimiento en contenedores Docker](Auditoria-Seguridad/APE-02/Fase-04/README.md)
+- **[APE 03 — Modelado de amenazas y análisis de riesgos arquitectónicos](Auditoria-Seguridad/APE-03/README.md):**
+  - [Fase 1 — Diagrama de Flujo de Datos (DFD de Contexto y Nivel 0)](Auditoria-Seguridad/APE-03/Fase-01/README.md)
